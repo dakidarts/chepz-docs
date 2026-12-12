@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faq - Chepz documentation</title>
+  <meta name="description" content="Chepz documentation - the Django food marketplace platform.">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="assets/brand/logo-mark.svg" alt=""><span>che<span>pz</span></span></a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
+      <nav class="nav" aria-label="Main">
+        <a href="features.html">Features</a>
+        <a href="content-studio.html">Studio</a>
+        <a href="commerce.html">Shop</a>
+        <a href="services.html">Services</a>
+        <a href="editions.html">Editions</a>
+        <a href="screenshots.html">Screenshots</a>
+        <a href="installation.html">Install</a>
+        <a href="faq.html" aria-current="page">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="editions.html">Get Chepz</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+<section class="page-hero"><div class="container">
+  <div class="breadcrumb"><a href="index.html">Docs</a><span>/</span><span>FAQ</span></div>
+  <span class="eyebrow">Help</span>
+  <h1>Questions before and after buying.</h1>
+</div></section>
+
+<section class="section"><div class="container" style="max-width:860px">
+  <details class="faq" open><summary>What exactly do I receive?</summary><p>The complete Django source code, the storefront design, the Studio, the documentation site and the deployment notes - plus your license. You host it yourself.</p></details>
+  <details class="faq"><summary>Do I need to know Django?</summary><p>To install and run it, basic command-line skills are enough. To extend it, yes - it is a standard Django project with clear apps and conventions documented internally and for buyers.</p></details>
+  <details class="faq"><summary>Can I remove the marketplace branding?</summary><p>Yes. Brand name, logos, colours, contact details and menus are all database settings. The design is yours to change - there is no forced "powered by" credit.</p></details>
+  <details class="faq"><summary>How does licensing work?</summary><p>The Dakidarts edition connects to our LicenseHub and refuses writes until activated. The Codester edition does not use the hub and is covered by the Codester marketplace license. The demo is read-only. See <a href="editions.html">Editions &amp; licensing</a>.</p></details>
+  <details class="faq"><summary>Can I use it for a client site?</summary><p>Yes, as allowed by your license tier. Each production site needs its own license unless your tier says otherwise.</p></details>
+  <details class="faq"><summary>Which payment providers work?</summary><p>Stripe, PayPal and Flutterwave ship with real adapters and signed webhooks. You add your own keys in the Studio or environment.</p></details>
+  <details class="faq"><summary>Can I sell products and services?</summary><p>Both. The shop handles physical goods and the services workspace handles inquiries, quotes, milestones, deliverables and bookings.</p></details>
+  <details class="faq"><summary>Is there a build step?</summary><p>No. Bootstrap, Swiper, the dashboard CSS and fonts are vendored, and the editor is plain JavaScript. <code>collectstatic</code> is the only asset step in production.</p></details>
+  <details class="faq"><summary>How do I add a language?</summary><p>Translate the catalogue in <code>scripts/build_locales.py</code> by hand, add the language to settings, run the script. The project ships six languages and the workflow is documented.</p></details>
+  <details class="faq"><summary>Where can I get help?</summary><p>Dakidarts buyers get support from the Chepz team; Codester buyers use the marketplace support channel. Include your version, the page and the error message.</p></details>
+  <details class="faq"><summary>Can I try it first?</summary><p>Yes - the demo at demo-chepz.dakidarts.com shows the storefront and the Studio read-only.</p></details>
+</div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><img src="assets/brand/logo-mark.svg" alt=""><span>che<span>pz</span></span></a>
+          <p class="muted small mt-2" style="max-width:34ch">A complete Django food-marketplace platform. Fresh food, warm design, serious operations.</p>
+        </div>
+        <div><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="content-studio.html">Content Studio</a></li><li><a href="commerce.html">Commerce</a></li><li><a href="services.html">Services &amp; support</a></li><li><a href="screenshots.html">Screenshots</a></li></ul></div>
+        <div><h4>Get started</h4><ul><li><a href="installation.html">Installation</a></li><li><a href="customization.html">Customisation</a></li><li><a href="editions.html">Editions &amp; licensing</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+        <div><h4>Market</h4><ul><li><a href="https://demo-chepz.dakidarts.com" target="_blank" rel="noopener">Live demo</a></li><li><a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts</a></li><li><a href="https://www.codester.com/dakidarts/" target="_blank" rel="noopener">Codester</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2026 Dakidarts. Chepz documentation.</span><span>Django 5.2 &middot; Six languages &middot; Built with care for good food.</span></div>
+    </div>
+  </footer>
+  <script src="assets/js/docs.js"></script>
+</body>
+</html>

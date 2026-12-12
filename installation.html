@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation - Chepz documentation</title>
+  <meta name="description" content="Chepz documentation - the Django food marketplace platform.">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="assets/brand/logo-mark.svg" alt=""><span>che<span>pz</span></span></a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
+      <nav class="nav" aria-label="Main">
+        <a href="features.html">Features</a>
+        <a href="content-studio.html">Studio</a>
+        <a href="commerce.html">Shop</a>
+        <a href="services.html">Services</a>
+        <a href="editions.html">Editions</a>
+        <a href="screenshots.html">Screenshots</a>
+        <a href="installation.html" aria-current="page">Install</a>
+        <a href="faq.html">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="editions.html">Get Chepz</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+<section class="page-hero"><div class="container">
+  <div class="breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Installation</span></div>
+  <span class="eyebrow">Get running</span>
+  <h1>From download to open market.</h1>
+  <p class="lede">Ten minutes locally. A production deployment is a gunicorn service, nginx and PostgreSQL.</p>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="prose">
+    <h2>Requirements</h2>
+    <ul><li>Python 3.11 - 3.14 and pip</li><li>PostgreSQL 14+ for production (SQLite is fine locally)</li><li>A domain and HTTPS certificate for a public market</li></ul>
+
+    <h2>Local quick start</h2>
+    <pre><code>python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+# edit .env: set SECRET_KEY, keep DEBUG=1 and POSTGRES_DB empty for SQLite
+python manage.py migrate
+python manage.py seed_market
+python manage.py runserver</code></pre>
+    <p>Open <a href="http://127.0.0.1:8000">127.0.0.1:8000</a> for the market and <a href="http://127.0.0.1:8000/space/">/space/</a> for the Studio. The seed prints the Studio credentials (<code>admin@chepz.local</code> / <code>chepz-studio-2026</code>) - change the password right away.</p>
+
+    <div class="callout"><strong>No demo content wanted?</strong>Skip <code>seed_market</code>, run <code>python manage.py createsuperuser</code>, then configure the market in Settings and build your homepage in Pages.</div>
+
+    <h2>Production checklist</h2>
+    <ul>
+      <li><code>DEBUG=0</code>, a strong <code>SECRET_KEY</code>, correct <code>ALLOWED_HOSTS</code> and <code>CSRF_TRUSTED_ORIGINS</code></li>
+      <li>PostgreSQL via <code>POSTGRES_DB</code>, <code>POSTGRES_USER</code>, <code>POSTGRES_PASSWORD</code></li>
+      <li><code>python manage.py migrate</code> and <code>python manage.py collectstatic --noinput</code></li>
+      <li><code>gunicorn config.wsgi:application</code> behind nginx (static and media served by nginx)</li>
+      <li>SMTP credentials and payment provider keys in Settings or <code>.env</code></li>
+      <li>Activate your license for the Dakidarts edition in <code>/space/license/</code></li>
+    </ul>
+
+    <h2>A minimal gunicorn service</h2>
+    <pre><code>[Unit]
+Description=Chepz market
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/srv/chepz
+EnvironmentFile=/srv/chepz/.env
+ExecStart=/srv/chepz/.venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8000 --workers 3
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+
+    <h2>Updating</h2>
+    <p>Back up the database and media, replace the code, run <code>pip install -r requirements.txt</code>, <code>migrate</code>, <code>collectstatic</code> and restart the service. The included deployment notes describe the Dakidarts VPS setup.</p>
+
+    <h2>Backups</h2>
+    <ul><li>Daily <code>pg_dump</code> (or a copy of <code>db.sqlite3</code>)</li><li>Media folder or S3 bucket versioning</li><li><code>.env</code> and any provider secrets in a password manager</li></ul>
+  </div>
+</div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><img src="assets/brand/logo-mark.svg" alt=""><span>che<span>pz</span></span></a>
+          <p class="muted small mt-2" style="max-width:34ch">A complete Django food-marketplace platform. Fresh food, warm design, serious operations.</p>
+        </div>
+        <div><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="content-studio.html">Content Studio</a></li><li><a href="commerce.html">Commerce</a></li><li><a href="services.html">Services &amp; support</a></li><li><a href="screenshots.html">Screenshots</a></li></ul></div>
+        <div><h4>Get started</h4><ul><li><a href="installation.html">Installation</a></li><li><a href="customization.html">Customisation</a></li><li><a href="editions.html">Editions &amp; licensing</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+        <div><h4>Market</h4><ul><li><a href="https://demo-chepz.dakidarts.com" target="_blank" rel="noopener">Live demo</a></li><li><a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts</a></li><li><a href="https://www.codester.com/dakidarts/" target="_blank" rel="noopener">Codester</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2026 Dakidarts. Chepz documentation.</span><span>Django 5.2 &middot; Six languages &middot; Built with care for good food.</span></div>
+    </div>
+  </footer>
+  <script src="assets/js/docs.js"></script>
+</body>
+</html>

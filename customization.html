@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customization - Chepz documentation</title>
+  <meta name="description" content="Chepz documentation - the Django food marketplace platform.">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="assets/brand/logo-mark.svg" alt=""><span>che<span>pz</span></span></a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
+      <nav class="nav" aria-label="Main">
+        <a href="features.html">Features</a>
+        <a href="content-studio.html">Studio</a>
+        <a href="commerce.html">Shop</a>
+        <a href="services.html">Services</a>
+        <a href="editions.html">Editions</a>
+        <a href="screenshots.html">Screenshots</a>
+        <a href="installation.html">Install</a>
+        <a href="faq.html">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="editions.html">Get Chepz</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+<section class="page-hero"><div class="container">
+  <div class="breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Customisation</span></div>
+  <span class="eyebrow">Make it yours</span>
+  <h1>Change everything without touching code.</h1>
+  <p class="lede">Branding, colours, fonts, menus, pages, products and legal copy all live in the database and are edited in the Studio.</p>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="prose">
+    <h2>Branding</h2>
+    <p>Settings &rarr; Identity and Contact: brand name, legal name, tagline, description, site URL, support email, phone, hours, WhatsApp and address. Settings &rarr; Social links fills the header, footer and contact pages. Upload the logo, mark, favicon and social image in the Appearance tab.</p>
+
+    <h2>Colours and fonts</h2>
+    <p>Settings &rarr; Appearance edits the light and dark palettes (primary, accent, background, surface, ink, muted, line), the font pairing, base size, heading weight, corner radius, container width and the default light/dark/system mode. It writes CSS custom properties - every component follows automatically.</p>
+
+    <h2>Menus</h2>
+    <p>Settings &rarr; Navigation manages the header mega menu (parents and children grouped into columns), footer columns, legal links and the account sidebar.</p>
+
+    <h2>Pages and sections</h2>
+    <p>Pages lists every public page. Open one in the Studio to add sections from the 73-section library, edit their fields, reorder or hide them, then publish. Section presets save a configuration you can reuse on other pages.</p>
+
+    <h2>Languages</h2>
+    <p>Six languages ship: English, French, Spanish, German, Portuguese and Arabic (RTL). Visitors switch with the language links, and the site's default language is set in Settings &rarr; Identity.</p>
+
+    <h2>Products, services and content</h2>
+    <p>Everything in the Studio: products with variants and stock, categories and tags, services and packages, projects, journal articles, vendors, inquiry handling, campaigns and banners.</p>
+
+    <h2>Media storage</h2>
+    <p>By default uploads go to <code>media/</code>. Set <code>AWS_STORAGE_BUCKET_NAME</code>, credentials and an optional CloudFront domain in <code>.env</code> to store media on S3 and serve it through CloudFront. Images get WebP thumbnail and preview variants automatically.</p>
+
+    <h2>Custom CSS</h2>
+    <p>The Appearance tab has a custom CSS field appended after the storefront stylesheet - ideal for a font you host yourself or a small brand tweak. Keep using the design tokens so dark mode keeps working.</p>
+
+    <div class="callout"><strong>Rule of thumb</strong>If a buyer might want to change it, it belongs in Settings or the CMS - never in the code.</div>
+  </div>
+</div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><img src="assets/brand/logo-mark.svg" alt=""><span>che<span>pz</span></span></a>
+          <p class="muted small mt-2" style="max-width:34ch">A complete Django food-marketplace platform. Fresh food, warm design, serious operations.</p>
+        </div>
+        <div><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="content-studio.html">Content Studio</a></li><li><a href="commerce.html">Commerce</a></li><li><a href="services.html">Services &amp; support</a></li><li><a href="screenshots.html">Screenshots</a></li></ul></div>
+        <div><h4>Get started</h4><ul><li><a href="installation.html">Installation</a></li><li><a href="customization.html">Customisation</a></li><li><a href="editions.html">Editions &amp; licensing</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+        <div><h4>Market</h4><ul><li><a href="https://demo-chepz.dakidarts.com" target="_blank" rel="noopener">Live demo</a></li><li><a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts</a></li><li><a href="https://www.codester.com/dakidarts/" target="_blank" rel="noopener">Codester</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2026 Dakidarts. Chepz documentation.</span><span>Django 5.2 &middot; Six languages &middot; Built with care for good food.</span></div>
+    </div>
+  </footer>
+  <script src="assets/js/docs.js"></script>
+</body>
+</html>

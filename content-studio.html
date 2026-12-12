@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Content studio - Chepz documentation</title>
+  <meta name="description" content="Chepz documentation - the Django food marketplace platform.">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="assets/brand/logo-mark.svg" alt=""><span>che<span>pz</span></span></a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
+      <nav class="nav" aria-label="Main">
+        <a href="features.html">Features</a>
+        <a href="content-studio.html" aria-current="page">Studio</a>
+        <a href="commerce.html">Shop</a>
+        <a href="services.html">Services</a>
+        <a href="editions.html">Editions</a>
+        <a href="screenshots.html">Screenshots</a>
+        <a href="installation.html">Install</a>
+        <a href="faq.html">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="editions.html">Get Chepz</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+<section class="page-hero"><div class="container">
+  <div class="breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Content Studio</span></div>
+  <span class="eyebrow">The visual CMS</span>
+  <h1>Build pages like a market stall: section by section.</h1>
+  <p class="lede">The Content Studio is a three-rail editor - sections, live preview, inspector - backed by drafts, revisions and a declarative block library.</p>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="frame mb-4"><div class="frame-bar"><span class="bars"><span></span><span></span><span></span></span><span class="frame-title">Editor layout</span></div><a href="assets/screenshots/studio-editor.webp" data-lightbox data-group="studio" data-caption="Left: sections. Centre: live preview. Right: inspector."><img src="assets/screenshots/studio-editor.webp" alt="Content Studio editor" loading="lazy"></a></div>
+  <div class="grid grid-3">
+    <div class="card"><h3>Left rail</h3><p>Add, reorder (drag or arrows), hide, duplicate and delete sections. Switch between the main and sidebar regions, insert saved presets or open translations.</p></div>
+    <div class="card"><h3>Canvas</h3><p>The real storefront template in an iframe at desktop, tablet or phone width. Every edit re-renders server-side, so what you see is what publishes.</p></div>
+    <div class="card"><h3>Inspector</h3><p>Forms generated from each section's schema: text, rich text with a toolbar, image picker, select, switch, colour, date and repeatable lists.</p></div>
+    <div class="card"><h3>Draft &amp; publish</h3><p>Autosave with version checks, discard, publish, and version history you can restore. One editor at a time via a 20-minute lock.</p></div>
+    <div class="card"><h3>Section library</h3><p>73 sections grouped by category - heroes, shop, services, editorial, marketing, commerce and utility.</p></div>
+    <div class="card"><h3>Translations</h3><p>Override any text field per language from the translations drawer; English stays the source.</p></div>
+  </div>
+</div></section>
+
+<section class="section section-alt"><div class="container prose">
+  <h2>Anatomy of a page</h2>
+  <p>A page is a row with a path, kind, collection, template and status. Its sections are ordered block rows in the main or sidebar region. Each block is a JSON document validated against the registry - unknown section types are rejected on save.</p>
+  <h2>Detail templates</h2>
+  <p>A page with kind <em>detail</em> and a collection (product, service, project, post, vendor) renders every item of that collection: product detail pages share one editable template with product-bound sections.</p>
+  <h2>Adding a section type</h2>
+  <pre><code># apps/cms/blocks/library.py
+register(BlockDefinition(
+    slug="market_note", name="Market note", category="Editorial", icon="quote",
+    fields=(F("quote", "Quote", "textarea"), F("source", "Source")),
+))
+
+# templates/blocks/market_note.html
+&lt;blockquote class="market-note"&gt;{{ data.quote }} - {{ data.source }}&lt;/blockquote&gt;</code></pre>
+  <p>Then run <code>python manage.py test apps.cms</code>: the suite renders every registered block with its defaults.</p>
+</div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><img src="assets/brand/logo-mark.svg" alt=""><span>che<span>pz</span></span></a>
+          <p class="muted small mt-2" style="max-width:34ch">A complete Django food-marketplace platform. Fresh food, warm design, serious operations.</p>
+        </div>
+        <div><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="content-studio.html">Content Studio</a></li><li><a href="commerce.html">Commerce</a></li><li><a href="services.html">Services &amp; support</a></li><li><a href="screenshots.html">Screenshots</a></li></ul></div>
+        <div><h4>Get started</h4><ul><li><a href="installation.html">Installation</a></li><li><a href="customization.html">Customisation</a></li><li><a href="editions.html">Editions &amp; licensing</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+        <div><h4>Market</h4><ul><li><a href="https://demo-chepz.dakidarts.com" target="_blank" rel="noopener">Live demo</a></li><li><a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts</a></li><li><a href="https://www.codester.com/dakidarts/" target="_blank" rel="noopener">Codester</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2026 Dakidarts. Chepz documentation.</span><span>Django 5.2 &middot; Six languages &middot; Built with care for good food.</span></div>
+    </div>
+  </footer>
+  <script src="assets/js/docs.js"></script>
+</body>
+</html>
