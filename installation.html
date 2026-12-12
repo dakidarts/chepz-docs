@@ -55,6 +55,7 @@ python manage.py runserver</code></pre>
     <h2>Production checklist</h2>
     <ul>
       <li><code>DEBUG=0</code>, a strong <code>SECRET_KEY</code>, correct <code>ALLOWED_HOSTS</code> and <code>CSRF_TRUSTED_ORIGINS</code></li>
+      <li>Optional: <code>WEBPUSH_VAPID_PUBLIC_KEY</code>, <code>WEBPUSH_VAPID_PRIVATE_KEY</code> and <code>WEBPUSH_VAPID_ADMIN_EMAIL</code> to enable browser push notifications</li>
       <li>PostgreSQL via <code>POSTGRES_DB</code>, <code>POSTGRES_USER</code>, <code>POSTGRES_PASSWORD</code></li>
       <li><code>python manage.py migrate</code> and <code>python manage.py collectstatic --noinput</code></li>
       <li><code>gunicorn config.wsgi:application</code> behind nginx (static and media served by nginx)</li>
